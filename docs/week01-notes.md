@@ -1,0 +1,32 @@
+1. LLM (Large Language Model) is a type of artificial intelligence model design to process, understand, and generate human-like text. LLMs are built using dep learning architectures, most notably the Transformer architecture.  When training an LLM, the training text is broken down into tokens by the tokenization process.  After the text has been broken down into tokens, a contextual vector, known as embedding, is assigned to each token.  These embedding vectors are multi-valued numeric data where each element of a token's vector represents a sementic attribute of the token.  The elements of a token's vector are determined based on how commonly tokens are used together or in similar contexts.  The goal is to predict the next token in the sequence based on the preceding tokens.  The model assigns a weight to each token in the existing sequence, representing its relative influence on the next token. The model then selects the most probable token to continue the sequence based on the predicted vector.  The process continues iteratively for each tokenin the sequence, with the output sequence being used regressively as the input for the next iteration.
+
+2. Tokens are representation of units which input text is being broken down by LLM process called tokenization.  These units are words, character sets, or combination of words and punctuation. Each token is a unit of text that a language model processes.  A tokenizer converts text into tokens and maps those tokens to numerical IDs from the model's vocabulary.
+
+3. Context window refers to the maximum amount of text, which measures in tokens, that a model can process, read, or consider at a single time when generating a response.
+
+4. Prompt/messages are the structured inputs sent to a LLM to guide its output. A prompt is the specific instruction, text, or query provided to an AI model to elicit a response. It serves as the trigger and context for model's generation process. A message is an individual block of text assigned a specific role within a multiple-turn conversation sequence.  Instead of sending a single block of raw text, interactions are structured as an array of structured message objects.
+
+5. System message is a foundational directive set at the top level of a model's context window to the define its identity, behavior, rules, and operational boundaries.
+
+6. Temperature is a hyperparameter that controls the randomness, creativity, and predictability of a model's generated text.  It works by adjusting the probability distribution over the model's vocabulary when selecting the next token.
+
+7. Embedding is a numerical representation of data -- such as text, image, audio, or code -- expressed as a dense vector of real number, i.e. [0.024, -0.158, 0.892, ...].  In natural language processing and machine learning, embeddings translate complex discrete inputs into a continuous multi-dimensional mathematical space where semantic meaning maps directly to geometric distance.  Words, phrases, or concepts with similar meaning sit close together in vector space, while unrelated concepts sit far apart.
+
+8. RAG (Retrieval-Augmented Generation) is an AI framework that enhances LLM by connectiing them to external, dynamic knowledge bases. It retrieves relevant documents or data from an external source and injects them directly into the model's context window alongside the user's prompt.  In short, it allows LLM to treat data sources as knowledge without having to train.
+
+9. Tool/function calling is a capability in LLM that enables them to connect to external code, APIs, databases, and software tools to perform actions or fetch real-time information beyond their static training data.  Instead of executing code directly, LLM acts as an intelligent router.  It analyzes a user's request, determines which tool to use, and outputs a structured JSON object containing the exact function name and argument needed to execute the tool.
+
+10. An AI Agent is an autonomous system powered by LLM that perceive its environment, make decision, execute multi-step plans, and use tools to achieve a specific goal with minimal human intervention.  A standard LLM acts as passive text-in, text-out engine. An Agent operates as a loop driven decision maker that interacts with external databases, APIs, and software environments.  In example,
+
+- Step 1: Goal decomposition and planning
+- Step 2: Tools selection & action
+- Step 3: Observation & feedback
+- Step 4: Iteration or termination:
+            - If incomplete or errored: Loop back to Step 1
+            - If complete: Presents to the user or terminates
+
+
+
+
+
+
