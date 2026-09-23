@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Day2-Exercise.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="questionsanswers">Questions/Answers</h2>
+<h3 id="dependency-inversion">Dependency Inversion</h3>
+<p>*** 1. Explain dependency inversion. ***</p>
+<p>Dependency Inversion Principle (DIP) — one of the SOLID object‑oriented design principles — is about decoupling high‑level policy from low‑level implementation so that changes in details don’t force changes in higher‑level code.</p>
+<p>Two canonical statements:</p>
+<ul>
+<li>High‑level modules should not depend on low‑level modules. Both should depend on abstractions.</li>
+<li>Abstractions should not depend on details. Details should depend on abstractions.</li>
+</ul>
+<p>Why it matters</p>
+<ul>
+<li>Without DIP, high‑level code (business rules) directly depends on low‑level code (IO, DB, network, concrete utilities). That makes the system hard to change and hard to test.</li>
+<li>With DIP, you depend on stable abstractions (interfaces or abstract types). Concrete implementations can change or be swapped (e.g., for testing) without affecting high‑level logic.</li>
+</ul>
+<p>Simple example (conceptual)</p>
+<p>Without DIP (tight coupling):
+class ReportGenerator:
+def generate(self):
+db = SqlDatabase()
+data = db.query(...)
+# uses SQL details directly</p>
+<p>With DIP (depend on abstraction):
+interface DataSource:
+def get_data(...)</p>
+<p>class ReportGenerator:
+def <strong>init</strong>(self, source: DataSource):
+self.source = source
+def generate(self):
+data = self.source.get_data(...)
+# no knowledge of SQL vs file vs mock</p>
+<p>class SqlDatabase(DataSource): ...
+class MockDatabase(DataSource): ...</p>
+<p>How to implement DIP</p>
+<ul>
+<li>Define abstractions (interfaces, abstract classes, protocols).</li>
+<li>Let high‑level modules depend only on those abstractions.</li>
+<li>Provide concrete implementations that implement the abstractions.</li>
+<li>Inject concrete implementations into consumers (constructor injection is the most common).</li>
+<li>Optionally use an IoC container to wire dependencies at composition/root level.</li>
+</ul>
+<p>Common techniques</p>
+<ul>
+<li>Interfaces or abstract base classes</li>
+<li>Dependency injection (constructor, setter, or method injection)</li>
+<li>Factory abstractions</li>
+<li>Inversion of Control (IoC) containers (for wiring at application start)</li>
+</ul>
+<p>Benefits</p>
+<ul>
+<li>Easier unit testing (swap in mocks/stubs).</li>
+<li>Lower coupling; higher cohesion and reusability.</li>
+<li>Easier to extend or replace implementations (e.g., switching DBs).</li>
+<li>Encourages clear separation of responsibilities.</li>
+</ul>
+<p>Drawbacks / pitfalls</p>
+<ul>
+<li>Over‑abstraction: creating interfaces for things unlikely to change adds complexity.</li>
+<li>Too many tiny interfaces can confuse rather than clarify.</li>
+<li>Wiring dependencies (especially with IoC containers) can add runtime complexity.</li>
+<li>Misunderstanding DIP as “everything must be injected” leads to needless indirection.</li>
+</ul>
+<p>Practical checklist for using DIP</p>
+<ul>
+<li>Identify high‑level modules that contain business logic.</li>
+<li>Determine where they directly depend on concrete low‑level classes (DB, file system, network, etc.).</li>
+<li>Introduce an abstraction that captures what the high‑level module needs.</li>
+<li>Make the high‑level module depend on that abstraction.</li>
+<li>Implement concrete classes separately and inject them where needed (at composition/root).</li>
+</ul>
+<p>Relation to other concepts</p>
+<ul>
+<li>DIP is related to Inversion of Control (IoC) and Dependency Injection (DI). DIP is the design principle; DI/IoC are common ways to achieve it.</li>
+<li>DIP complements Single Responsibility and Open/Closed principles by making modules easier to extend and maintain.</li>
+</ul>
+<p>*** 2. Explain dependency inversion to a beginner programmer. ***</p>
+<p>Short, plain definition</p>
+<ul>
+<li>Dependency Inversion is one of the SOLID principles. In simple terms: high-level modules (the important logic) should not directly depend on low-level modules (concrete details). Both should depend on abstractions (interfaces or abstract types). And abstractions should not depend on details; details should depend on abstractions.</li>
+<li>Practically: code should talk to an abstract interface, not to a concrete implementation.</li>
+</ul>
+<p>Everyday analogy</p>
+<ul>
+<li>Suppose your phone charger plugs into a &quot;phone charger socket&quot; (abstraction). The phone (high-level) doesn’t care how the charger is built (low-level); it only cares the plug matches the socket. If you want a different charger, you just plug it in — no changes to the phone required.</li>
+</ul>
+<p>Why it matters (problem with tight coupling)</p>
+<ul>
+<li>If high-level code directly creates or calls concrete classes, it becomes hard to change behavior, reuse code, or test in isolation.</li>
+<li>Example problems: hard to replace implementations (email vs SMS), hard to unit test (can't substitute a fake), and changes to low-level code can force changes in high-level code.</li>
+</ul>
+<p>Concrete example (bad vs good) — Python</p>
+<p>Bad (tight coupling)</p>
+<pre class="hljs"><code><div>class EmailSender:
+    def send(self, to, body):
+        # actually sends an email
+        print(f&quot;Sending email to {to}: {body}&quot;)
+
+class NotificationService:
+    def __init__(self):
+        self.sender = EmailSender()  # directly depends on concrete class
+
+    def notify(self, user, message):
+        self.sender.send(user.email, message)
+</div></code></pre>
+<p>Problems:</p>
+<ul>
+<li>NotificationService always uses EmailSender. To use SMS or to test with a fake sender you must modify NotificationService.</li>
+</ul>
+<p>Good (apply Dependency Inversion)</p>
+<pre class="hljs"><code><div>from abc import ABC, abstractmethod
+
+class MessageSender(ABC):
+    @abstractmethod
+    def send(self, to, body):
+        pass
+
+class EmailSender(MessageSender):
+    def send(self, to, body):
+        print(f&quot;Sending email to {to}: {body}&quot;)
+
+class SmsSender(MessageSender):
+    def send(self, to, body):
+        print(f&quot;Sending SMS to {to}: {body}&quot;)
+
+class NotificationService:
+    def __init__(self, sender: MessageSender):   # depends on abstraction
+        self.sender = sender
+
+    def notify(self, user, message):
+        self.sender.send(user.contact, message)
+</div></code></pre>
+<p>Now NotificationService depends on the MessageSender abstraction, not on EmailSender. To change behavior you inject a different MessageSender (EmailSender, SmsSender, or a fake for tests).</p>
+<p>Dependency Injection (DI) — common way to follow DIP</p>
+<ul>
+<li>DI is how you provide the concrete implementation to code that depends on an abstraction.</li>
+<li>Common forms:
+<ul>
+<li>Constructor injection (shown above): pass dependency into constructor.</li>
+<li>Setter injection: set dependency via method or property.</li>
+<li>Framework/container injection: a DI container provides dependencies at runtime.</li>
+</ul>
+</li>
+<li>DIP is the design principle; DI is a common technique to achieve it.</li>
+</ul>
+<p>Testing example (easy mocking)</p>
+<pre class="hljs"><code><div>class FakeSender(MessageSender):
+    def __init__(self):
+        self.sent = []
+
+    def send(self, to, body):
+        self.sent.append((to, body))
+
+# In a test:
+fake = FakeSender()
+service = NotificationService(fake)
+service.notify(user, &quot;hello&quot;)
+assert fake.sent == [(user.contact, &quot;hello&quot;)]
+</div></code></pre>
+<p>Benefits</p>
+<ul>
+<li>Easier to swap implementations (flexibility).</li>
+<li>Easier to write unit tests (inject fakes/mocks).</li>
+<li>Lower coupling and better separation of concerns.</li>
+<li>Better reuse of high-level logic.</li>
+</ul>
+<p>Trade-offs / cautions</p>
+<ul>
+<li>Introducing too many tiny abstractions can be overkill for small/simple projects.</li>
+<li>Use DIP where you expect variation, change, or need to test in isolation.</li>
+<li>Keep abstractions meaningful (interfaces should reflect real contract/behavior).</li>
+</ul>
+<p>Quick checklist to decide if you need DIP</p>
+<ul>
+<li>Will this code ever need multiple implementations (DB, API, mock)?</li>
+<li>Will you need to test the high-level logic without the real low-level service?</li>
+<li>Will changes in a low-level module cause ripple changes elsewhere?</li>
+</ul>
+<p>*** 3. Explain dependency inversion to a senior C# developer. ***</p>
+<p>Short definition</p>
+<ul>
+<li>Dependency Inversion Principle (DIP): High-level modules should not depend on low-level modules. Both should depend on abstractions. Abstractions should not depend on details. Details should depend on abstractions.</li>
+</ul>
+<p>Note: DIP is a design principle (part of SOLID). Dependency Injection (DI) is one common technique to implement it.</p>
+<p>Why it matters (pragmatically)</p>
+<ul>
+<li>Decouples implementation from usage, so high-level logic can change independently of low-level details.</li>
+<li>Makes code testable (you can substitute mocks/fakes).</li>
+<li>Makes it easier to swap implementations (e.g., DB, file, test double) and to follow boundaries (ports &amp; adapters / hexagonal).</li>
+<li>Keeps change localized to implementation classes rather than rippling through callers.</li>
+</ul>
+<p>Bad example (tight coupling)</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">OrderService</span>
+{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> SqlOrderRepository _repo = <span class="hljs-keyword">new</span> SqlOrderRepository();
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Place</span>(<span class="hljs-params">Order order</span>)</span>
+    {
+        <span class="hljs-comment">// business logic...</span>
+        _repo.Save(order);
+    }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">SqlOrderRepository</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Save</span>(<span class="hljs-params">Order order</span>)</span> { <span class="hljs-comment">/* SQL code here */</span> }
+}
+</div></code></pre>
+<p>Problems: OrderService constructs and depends on a concrete SQL repo. Hard to test or swap storage.</p>
+<p>Good example (apply DIP)</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IOrderRepository</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Save</span>(<span class="hljs-params">Order order</span>)</span>;
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">SqlOrderRepository</span> : <span class="hljs-title">IOrderRepository</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Save</span>(<span class="hljs-params">Order order</span>)</span> { <span class="hljs-comment">/* SQL code */</span> }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">OrderService</span>
+{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IOrderRepository _repo;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">OrderService</span>(<span class="hljs-params">IOrderRepository repo</span>)</span>
+    {
+        _repo = repo; <span class="hljs-comment">// depends on abstraction, not implementation</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Place</span>(<span class="hljs-params">Order order</span>)</span>
+    {
+        <span class="hljs-comment">// business logic...</span>
+        _repo.Save(order);
+    }
+}
+</div></code></pre>
+<p>Now OrderService depends only on IOrderRepository (an abstraction). The concrete SqlOrderRepository depends on that same abstraction.</p>
+<p>Wiring with DI container (typical .NET Core)</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// Composition root (startup)</span>
+services.AddTransient&lt;IOrderRepository, SqlOrderRepository&gt;();
+services.AddTransient&lt;OrderService&gt;();
+</div></code></pre>
+<p>OrderService gets the concrete at runtime via constructor injection.</p>
+<p>Using it in tests</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">var</span> mockRepo = <span class="hljs-keyword">new</span> Mock&lt;IOrderRepository&gt;();
+<span class="hljs-keyword">var</span> svc = <span class="hljs-keyword">new</span> OrderService(mockRepo.Object);
+<span class="hljs-comment">// test business logic without touching DB</span>
+</div></code></pre>
+<p>Common patterns &amp; notes</p>
+<ul>
+<li>Abstractions = interfaces or abstract classes that represent behavior (not just a copy of concrete methods).</li>
+<li>Constructor injection is the preferred default for required dependencies. Use property or method injection for optional dependencies.</li>
+<li>Keep the composition root (where concrete types are bound to abstractions) at application startup, not scattered through the codebase.</li>
+<li>DIP != “create an interface for every class.” Create abstractions where consumers need to be decoupled or swapped; otherwise you add unnecessary indirection.</li>
+<li>Avoid Service Locator pattern — it hides dependencies and undermines DIP. Prefer explicit DI.</li>
+<li>Design abstractions for behavior and stability. If an implementation detail is unlikely to change, you may not need an abstraction.</li>
+</ul>
+<p>When to abstract</p>
+<ul>
+<li>Points of change: where implementations will vary (DB vs in-memory, remote vs local).</li>
+<li>Boundaries: between layers or modules (UI -&gt; app -&gt; infra).</li>
+<li>For test seams: where you’ll want fakes or mocks in tests.</li>
+</ul>
+<p>Pitfalls and anti-patterns</p>
+<ul>
+<li>Over-abstraction: too many tiny interfaces adds complexity.</li>
+<li>Leaky abstractions: abstractions that expose implementation details force coupling anyway.</li>
+<li>Wrong granularity: abstractions either too broad (hard to implement) or too specific (not reusable).</li>
+<li>Business logic hidden inside infrastructure abstractions: keep domain expressive and free of infrastructure concerns.</li>
+</ul>
+<p>Architectural patterns related to DIP</p>
+<ul>
+<li>Hexagonal (Ports &amp; Adapters): ports = abstractions, adapters = concrete implementations.</li>
+<li>Onion / Clean Architecture: domain depends on interfaces; outer layers provide implementations.</li>
+<li>DIP is a core principle in these architectures.</li>
+</ul>
+<p>Quick checklist for deciding whether to apply DIP</p>
+<ul>
+<li>Will this dependency change or require substitution for tests/alternate implementation?</li>
+<li>Is this a cross-cutting/infrastructure concern used by higher-level logic?</li>
+<li>Can we express the needed behavior as a small, stable abstraction?
+If yes, introduce an abstraction and invert the dependency.</li>
+</ul>
+<p>Wrap-up</p>
+<ul>
+<li>DIP says depend on abstractions, not concretions.</li>
+<li>Use DI (constructor injection + composition root) to wire concrete implementations.</li>
+<li>Be pragmatic: apply where it adds value (testability, flexibility, clear boundaries) and avoid overdoing interfaces.</li>
+</ul>
+<p>*** 4. Explain dependency inversion using an analogy and exactly three sentences. ***</p>
+<p>Dependency inversion is like standardizing a plug: instead of each appliance being built to fit a specific generator, every appliance plugs into a common socket. The high-level appliance (your coffee maker) doesn't care whether power comes from a coal plant, a wind farm, or a battery—both the appliance and the power source depend on the same socket specification. That lets you change or upgrade power sources without rewiring appliances, because details depend on the shared abstraction (the socket) rather than appliances depending on specific implementations.</p>
+<h3 id="analogy-for-dependency-inversion-above">Analogy For Dependency Inversion (Above)</h3>
+<ol>
+<li>
+<p>Did the underlying subject change?
+No</p>
+</li>
+<li>
+<p>Did the requested audience change?
+Yes</p>
+</li>
+<li>
+<p>What changed in the responses because of those instructions?
+The answer for question #1 formulate toward generic audience where it provided in-depth analysis of the Dependency Inversion topic without getting into specific details tailored to specific audience.  The answer #2 provided in-depth analysis of the same topic and examples tailored for specific audience -- beginner programmer.  The answer #3 provided in-depth analysis of the same topic with additional information of architecture pattern and example tailored for different audience, senior C# developer.</p>
+</li>
+</ol>
+<h3 id="analogy-for-conversation-state">Analogy For Conversation State</h3>
+<p>In this experiment, the user provided his personal information in the first prompt and then asked AI to provide his personal information in the second prompt.  AI was able to carry on the conversion even though it cannot provide the answer perhaps due to its lack of capability to save the data from the first prompt.  This exercise demonstate AI agent was able to use its decision making and multi-step plans to provide answers to the user.</p>
+
+</body>
+</html>

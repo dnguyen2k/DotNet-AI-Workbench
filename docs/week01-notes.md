@@ -26,6 +26,23 @@
             - If complete: Presents to the user or terminates
 
 
+### Analogy For Dependency Inversion (Above) ###
+
+1. Did the underlying subject change?
+    No
+
+2. Did the requested audience change?
+    Yes
+
+
+3. What changed in the responses because of those instructions?
+    The answer for question #1 formulate toward generic audience where it provided in-depth analysis of the Dependency Inversion topic without getting into specific details tailored to specific audience.  The answer #2 provided in-depth analysis of the same topic and examples tailored for specific audience -- beginner programmer.  The answer #3 provided in-depth analysis of the same topic with additional information of architecture pattern and example tailored for different audience, senior C# developer.
+
+
+### Analogy For Conversation State ###
+
+Since LLM has no concept of state, memory or persistence, it can only calculate a probability based on the input text from the current prompt. The model cannot provide the answer for the question "What is my name?" because the second API request does not contain the information supplied in the first request. Therefore, the application owns the conversation state and responsible for maintaining the conversation history and supplying the relevant previous messages as context to subsequent requests.
+
 
 
 
