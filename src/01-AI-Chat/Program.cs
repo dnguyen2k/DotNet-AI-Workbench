@@ -2,6 +2,7 @@
 using Microsoft.Extensions.AI;
 using OpenAI;
 using System.Text;
+using _01_AI_Chat.Models;
 
 IConfigurationRoot configuration =
     new ConfigurationBuilder()
@@ -21,72 +22,128 @@ IChatClient chatClient = new OpenAIClient(apiKey)
                             .GetChatClient("gpt-5-mini")
                             .AsIChatClient();
 
-List<ChatMessage> chatHistory = 
-[
-    new ChatMessage(
-        ChatRole.System, 
-        "You are a helpful assistant.")
-];
+await RunStructureOutputExperiment(chatClient);
 
-Console.WriteLine("Ask the AI a question (type 'exit' to quit):");
+//List<ChatMessage> chatHistory = 
+//[
+//    new ChatMessage(
+//        ChatRole.System, 
+//        "You are a helpful assistant.")
+//];
 
-while (true)
+//Console.WriteLine("Ask the AI a question (type 'exit' to quit):");
+
+//while (true)
+//{
+//    Console.Write("You: ");
+//    string? prompt = Console.ReadLine();
+
+//    if(string.Equals(
+//        prompt, 
+//        "exit", 
+//        StringComparison.OrdinalIgnoreCase))
+//    {
+//        break;
+//    }
+
+//    if(string.IsNullOrWhiteSpace(prompt))
+//    {
+//        continue;
+//    }
+
+//    chatHistory.Add(
+//        new ChatMessage(
+//            ChatRole.User,
+//            prompt));
+
+
+//    Console.WriteLine();
+//    Console.WriteLine("AI: ");
+
+//    StringBuilder responseBuilder = new();
+
+//    await foreach(ChatResponseUpdate update in chatClient.GetStreamingResponseAsync(chatHistory))
+//    {
+//        if (update.Text is not null)
+//        {
+//            responseBuilder.Append(update.Text);
+//            Console.Write(update.Text);
+//        }
+//    }
+
+//    Console.WriteLine();
+//    Console.WriteLine();
+
+//    string completeResponse = responseBuilder.ToString();
+
+//    chatHistory.Add(
+//        new ChatMessage(
+//            ChatRole.Assistant,
+//            completeResponse));
+
+//}
+
+static async Task RunStructureOutputExperiment(IChatClient chatClient)
 {
-    Console.Write("You: ");
-    string? prompt = Console.ReadLine();
+    string prompt =
+        """
+        Recommend an appropriate database technology for an enterprise .NET application that requires:
 
-    if(string.Equals(
-        prompt, 
-        "exit", 
-        StringComparison.OrdinalIgnoreCase))
-    {
-        break;
-    }
+            - Relational data
+            - ACID transactions
+            - High reliability
+            - Strong .NET integration
 
-    if(string.IsNullOrWhiteSpace(prompt))
-    {
-        continue;
-    }
+        Provide a confidence value between 0 and 100 for your recommendation.
+        """;
 
-    chatHistory.Add(
-        new ChatMessage(
-            ChatRole.User,
-            prompt));
+    ChatResponse<TechnologyRecommendation> response =
+        await chatClient.GetResponseAsync<TechnologyRecommendation>(
+            prompt);
 
-    //ChatResponse response = 
-    //    await chatClient.GetResponseAsync(chatHistory);
-
-    //Console.WriteLine();
-    //Console.WriteLine($"AI: {response.Text}");
-    //Console.WriteLine();
-
-    //chatHistory.Add(
-    //    new ChatMessage(
-    //        ChatRole.Assistant,
-    //        response.Text));
+    TechnologyRecommendation recommendation = response.Result;
 
     Console.WriteLine();
-    Console.WriteLine("AI: ");
+    Console.WriteLine(
+        $"Runtime Type: {recommendation.GetType().Name}");
 
-    StringBuilder responseBuilder = new();
+    Console.WriteLine($"recommendation.Confidence: {recommendation.Confidence}");
 
-    await foreach(ChatResponseUpdate update in chatClient.GetStreamingResponseAsync(chatHistory))
+    if (!TechnologyRecommendation.IsValid(recommendation))
     {
-        if (update.Text is not null)
-        {
-            responseBuilder.Append(update.Text);
-            Console.Write(update.Text);
-        }
+        Console.WriteLine(
+            $"Invalid confidence value: {recommendation.Confidence}");
+
+        return;
+    }
+
+    //if (recommendation.Confidence is < 0 or > 100)
+    //{
+    //    Console.WriteLine(
+    //        $"Invalid confidence value: {recommendation.Confidence}");
+
+    //    return;
+    //}
+
+    if (recommendation.Confidence >= 80)
+    {
+        Console.WriteLine(
+            "Application Decision: High-confidence recommendation.");
+    }
+    else
+    {
+        Console.WriteLine(
+            "Application Decision: Recommendation requires review.");
     }
 
     Console.WriteLine();
-    Console.WriteLine();
-
-    string completeResponse = responseBuilder.ToString();
-
-    chatHistory.Add(
-        new ChatMessage(
-            ChatRole.Assistant,
-            completeResponse));
+    Console.WriteLine("Structured Recommendation");
+    Console.WriteLine("-------------------------");
+    Console.WriteLine(
+        $"Technology : {recommendation.Technology}");
+    Console.WriteLine(
+        $"Reason     : {recommendation.Reason}");
+    Console.WriteLine(
+        $"Confidence : {recommendation.Confidence}");
 
 }

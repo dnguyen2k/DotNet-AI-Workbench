@@ -39,7 +39,7 @@ The major areas covered in this learning program include:
 - [x] Week 1 - Day 1: LLM fundamentals
 - [x] Week 1 - Day 2: First .NET to LLM integration
 - [x] Week 1 - Day 3: Conversation history and streaming
-- [ ] Week 1 - Day 4: Structured output
+- [x] Week 1 - Day 4: Structured output
 - [ ] Week 1 - Day 5: Architecture and refactoring
 
 
