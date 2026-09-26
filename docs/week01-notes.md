@@ -339,7 +339,137 @@ Valid C# object
                          SQL / API / ERP / etc.
 
 
-===========================================================================================================================================================
+===========================================================================================================================
 
 ###  Day 5: Architecture and refactoring
 
+******** Program.cs refactoring *********
+Program.cs
+    │
+    │  Composition Root
+    │
+    │  Selects/configures OpenAI
+    │  Registers dependencies
+    │
+    ▼
+RecommendationService
+    │
+    │  Executes the use case
+    │
+    ├───────────────┐
+    ▼               ▼
+IChatClient    TechnologyRecommendationValidator
+    │               │
+    │               │ owns validation rules
+    ▼               │
+AI Provider         │
+    │               │
+    ▼               │
+Structured Result ──┘
+    │
+    ▼
+Validated TechnologyRecommendation
+    │
+    ▼
+Program.cs / Presentation
+
+===============================================================
+
+### Day 5 - Architecture and Dependency Injection -- Questions and Answers
+
+1. Why should RecommendationService depend on IChatClient instead
+   of OpenAIClient?
+
+    IChatClient provides a provider-agnostic abstraction, which reduces coupling between RecommendationService and a specific AI provider. If the provider changes, RecommendationService can remain unchanged as long as the replacement supports the IChatClient capabilities it uses.
+
+2. What is the responsibility of RecommendationService?
+
+    RecommendationService is responsible for executing the technology-recommendation use case. It uses IChatClient to obtain a structured recommendation, coordinates validation through TechnologyRecommendationValidator, and returns a validated recommendation to its caller.
+
+        RecommendationService
+            │
+            ├── asks IChatClient for recommendation
+            ├── asks Validator to validate it
+            └── returns validated result
+
+3. What is the responsibility of TechnologyRecommendationValidator?
+
+   TechnologyRecommendationValidator owns the application's validation rules for TechnologyRecommendation and determines whether a recommendation satisfies those rules.
+
+
+4. What is the Composition Root, and why is it acceptable for Program.cs to know that we are currently using OpenAI?
+    It's a centralized location in an application where all object dependencies are wired together; it is where Dependency Injection can be configured to supply concrete implementations when application runs; APIkeys, endpoints, and client setups belong at the application boundary.  Therefore, it is acceptable for it to know the current provider such as OpenAI as long as this information is NOT leaking down to the service or core business logic level.
+    
+
+5. If OpenAI is replaced with another provider that supports IChatClient, which parts of our current application should change and which should remain unchanged?
+    The Program.cs / infrastructure configuration is the only part will change while TechnologyRecommendation, TechnologyRecommendationValidator, and RecommendationService remain unchanged.
+
+
+6. Why did we decide not to create IRecommendationService yet?
+    At this point, IRecommendationService does not add any additional value to the architecture yet.  It should be introduced only when multiple implementations, substitution/testing, or abstraction boundary is needed.
+
+7. Explain the difference between owning a responsibility and orchestrating another component that owns that responsibility.
+    TechnologyRecommendationValidator is responsible for data validation and RecommendationService orchestrates TechnologyRecommendationValidator to perform the validation process.
+
+
+===========================================================================================================================
+
+## Week 1 Retrospective
+    This first week has taken me through the LLM fundemental concepts -- defintion of LLM, tokens, context window, prompt/messages, RAG, AI agent, etc. -- on day one, to a simmple LLM integration in .NET console app on day 2, to how to reserve conversation history and stream on day 3, to structured output on day 4, and then to architecture and refactoring on day 5.  It was an eye opening experience for a newcomer like myself.  The course layout and concept are extremely helpful even for an experience software developer like me.  I think anyone, including inexperience software developers, can benefit from this type of training if learning to become AI Agentic developer.  
+
+
+### What I Built
+    I learned how to build from a basic .NET console application to a simple but very well design architecture through a well thought out refactoring process.  
+
+### What I Learned
+    - How to add packages that relevant to AI development, i.e. Microsoft.Extensions.AI, Microsoft.Extensions.AI.OpenAI, OpenAI, etc.
+    - How (and where) to configure to retrieve API key
+    - Create a IChatClient object, register it, and where it (ChatClient) should reside.  This is crucial because when we need to change to the provider, the core business and service concept should not be changed.
+    
+    - RecommendationService
+        → owns the recommendation use case
+        → orchestrates collaborators
+
+        IChatClient
+            → provides the AI abstraction
+
+        TechnologyRecommendationValidator
+            → owns validation rules
+
+        Program.cs
+            → composition root
+            → selects/configures concrete provider
+    
+    - The difference between Prompt instruction, Structured/schema output, and Application validation.
+    - The difference between owning a responsibility and orchestrating another component that owns that responsibility
+
+
+### Concepts That Are Clear
+    To me most concepts are clear and I don't have any problem with any of the concepts.
+
+### Concepts I Need More Practice With
+    As I mentioned previously, I don't have any problem with any of the concepts.  One of my weaknesses is to explain or provide definition for these concepts.  It has always being one of my major problems that preventig me from move on to the architecture role.  However, I am enjoying doing heavy lifting of writing code.  So I am ok with it.
+
+### Questions I Still Have   
+    I don't have any questions at the moment.  I can always refer to my notes if or when I have questions or need to look up something that I have forgotten or not understand.
+
+
+.NET Application
+       │
+       ▼
+Application Use Case
+       │
+       ▼
+   IChatClient
+       │
+       ▼
+  AI Provider
+       │
+       ▼
+Structured Output
+       │
+       ▼
+Application Validation
+       │
+       ▼
+Business/Application Logic

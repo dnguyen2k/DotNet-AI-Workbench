@@ -12,9 +12,5 @@ namespace _01_AI_Chat.Models
 
         public int Confidence { get; init; }
 
-        public static bool IsValid(TechnologyRecommendation recommendation)
-        {
-            return recommendation.Confidence is >= 0 and <= 100;
-        }
     }
 }
