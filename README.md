@@ -40,8 +40,13 @@ The major areas covered in this learning program include:
 - [x] Week 1 - Day 2: First .NET to LLM integration
 - [x] Week 1 - Day 3: Conversation history and streaming
 - [x] Week 1 - Day 4: Structured output
-- [ ] Week 1 - Day 5: Architecture and refactoring
+- [x] Week 1 - Day 5: Architecture and refactoring
 
+- [x] Week 2 - Day 1: Cancellation fundamentals & CancellationToken
+- [x] Week 2 - Day 2: Timeout + failure classification
+- [ ] Week 2 - Day 3: Retry & resilience implementation
+- [ ] Week 2 - Day 4: Logging & observability
+- [ ] Week 2 - Day 5: Testing + architecture/refactor/review
 
 ## Documentation
 
@@ -93,7 +98,7 @@ DotNet-AI-Learning/
 
 ### 01 - AI Chat
 
-**Status:** In Progress
+**Status:** Done
 
 The first project explores the fundamentals of connecting a .NET application
 to a Large Language Model.

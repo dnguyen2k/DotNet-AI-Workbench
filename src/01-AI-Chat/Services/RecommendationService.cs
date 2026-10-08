@@ -15,7 +15,7 @@ namespace _01_AI_Chat.Services
             _validator = validator;
         }
 
-        public async Task<TechnologyRecommendation> GetTechnologyRecommendationAsync()
+        public async Task<TechnologyRecommendation> GetTechnologyRecommendationAsync(CancellationToken cancellationToken)
         {
             string prompt =
                 """
@@ -29,11 +29,17 @@ namespace _01_AI_Chat.Services
                     Provide a confidence value between 0 and 100.
                 """;
 
-            ChatResponse<TechnologyRecommendation> response = await _chatClient.GetResponseAsync<TechnologyRecommendation>(prompt);
+
+            ChatResponse<TechnologyRecommendation> response = await _chatClient
+                                                                        .GetResponseAsync<TechnologyRecommendation>(
+                                                                                prompt, 
+                                                                                options: null, 
+                                                                                useJsonSchemaResponseFormat: false, 
+                                                                                cancellationToken);
 
             TechnologyRecommendation recommendation =  response.Result;
 
-            if (!_validator .IsValid(recommendation))
+            if (!_validator.IsValid(recommendation))
             {
                 throw new InvalidOperationException(
                     $"Invalid confidence value: {recommendation.Confidence}");
