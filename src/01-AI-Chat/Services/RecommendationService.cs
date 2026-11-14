@@ -21,7 +21,7 @@ namespace _01_AI_Chat.Services
                 """
                 Recommend an appropriate database technology for an enterprise .NET application the requires:
 
-                    - Relational data 
+                    - Relational data
                     - ACID transactions
                     - High reliability
                     - Strong .NET integration
@@ -30,19 +30,19 @@ namespace _01_AI_Chat.Services
                 """;
 
 
-            ChatResponse<TechnologyRecommendation> response = await _chatClient
-                                                                        .GetResponseAsync<TechnologyRecommendation>(
-                                                                                prompt, 
-                                                                                options: null, 
-                                                                                useJsonSchemaResponseFormat: false, 
-                                                                                cancellationToken);
+            ChatResponse<TechnologyRecommendation> response = await _chatClient.GetResponseAsync<TechnologyRecommendation>(prompt,
+                                                                                                                           options: null,
+                                                                                                                           useJsonSchemaResponseFormat: false,
+                                                                                                                           cancellationToken);
 
             TechnologyRecommendation recommendation =  response.Result;
 
             if (!_validator.IsValid(recommendation))
             {
                 throw new InvalidOperationException(
-                    $"Invalid confidence value: {recommendation.Confidence}");
+                    //$"Invalid confidence value: {recommendation.Confidence}");
+                    "AI recommendation failed validation: Technology must not be blank, " +
+                                                    "and Confidence must be between 0 and 100.");
             }
 
             return recommendation;

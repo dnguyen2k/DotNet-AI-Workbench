@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# DotNet-AI-Learning
-=======
 # .NET AI Learning Journey
 
 ## Overview
@@ -44,9 +41,15 @@ The major areas covered in this learning program include:
 
 - [x] Week 2 - Day 1: Cancellation fundamentals & CancellationToken
 - [x] Week 2 - Day 2: Timeout + failure classification
-- [ ] Week 2 - Day 3: Retry & resilience implementation
-- [ ] Week 2 - Day 4: Logging & observability
-- [ ] Week 2 - Day 5: Testing + architecture/refactor/review
+- [x] Week 2 - Day 3: Retry & resilience implementation
+- [x] Week 2 - Day 4: Logging & observability
+- [x] Week 2 - Day 5: Testing + architecture/refactor/review
+
+- [ ] Week 3 - Day 1: Conversation history
+- [ ] Week 3 - Day 2: Context windows and tokens
+- [ ] Week 3 - Day 3: Conversation management
+- [ ] Week 3 - Day 4: Persistent conversations
+- [ ] Week 3 - Day 5: Testing and architecture review
 
 ## Documentation
 
@@ -139,5 +142,3 @@ Large Language Model
 ## Documentation
 
 ## Current Focus
-
->>>>>>> 9663c8b (Initial commit)

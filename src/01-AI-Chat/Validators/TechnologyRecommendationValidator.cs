@@ -6,7 +6,8 @@ namespace _01_AI_Chat.Validators
     {
         public bool IsValid(TechnologyRecommendation recommendation)
         {
-            return recommendation.Confidence is >= 0 and <= 100;
+            return !string.IsNullOrWhiteSpace(recommendation.Technology)
+                            && recommendation.Confidence is >= 0 and <= 100;
         }
     }
 }

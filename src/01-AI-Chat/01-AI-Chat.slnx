@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../AIChat.Tests/AIChat.Tests.csproj" Id="249cf16e-78fc-4afe-968c-bbdacf60b1c8" />
   <Project Path="01-AI-Chat.csproj" />
 </Solution>

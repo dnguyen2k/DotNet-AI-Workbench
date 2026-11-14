@@ -276,3 +276,6 @@ Desired behavior → draw the runtime chain → translate the chain into registr
 
 Runtime:
 A → B → C → Provider
+
+
+### Day 4 - Logging & Observability

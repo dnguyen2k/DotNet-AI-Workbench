@@ -22,15 +22,27 @@ namespace _01_AI_Chat.Infrastructure.AI
 
             Console.WriteLine($"FakeChatClient attempt: {_attemptCount}");
 
-            if(_attemptCount <= 5)
+
+
+            if (_attemptCount <= 2)
             {
-                throw new SimulatedTransientException("Simulated HTTP 503 Service Unavailable");
+                throw new FakeServiceUnavailableException();
             }
 
             return base.GetResponseAsync(
                 messages,
                 options,
                 cancellationToken);
+        }
+    }
+
+
+    public sealed class FakeServiceUnavailableException : ClientResultException
+    {
+        public FakeServiceUnavailableException()
+            : base("Simulated HTTP 503 Service Unavailable")
+        {
+            Status = 503;
         }
     }
 }

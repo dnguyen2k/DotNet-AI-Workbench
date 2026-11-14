@@ -5,6 +5,7 @@ using _01_AI_Chat.Validators;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using OpenAI;
 using System.ClientModel;
 
@@ -15,30 +16,46 @@ IConfigurationRoot configuration = new ConfigurationBuilder()
 string? apiKey = configuration["OpenAI:ApiKey"]
     ?? throw new InvalidOperationException("OpenAI API key is not configured.");
 
-//if (string.IsNullOrWhiteSpace(apiKey))
-//{
-//    Console.WriteLine("OpenAI API key was not found.");
-//    return;
-//}
+
+//IChatClient chatClient = new ChatClientBuilder(openAIChatClient)
+//                            .Use(innerClient => new ResilientChatClient(innerClient))
+//                            .Build();
+
+//var builder = new ChatClientBuilder(chatClient);
+
+//services.AddSingleton<IChatClient>(chatClient);
+
 
 ServiceCollection services = new();
 
-//IChatClient openAIChatClient = new OpenAIClient("This Is The Fake API Key For Testing")
-//                            .GetChatClient("gpt-5-mini")
-//                            .AsIChatClient();
+services.AddLogging(logging =>
+{
+    logging.AddSimpleConsole(options =>
+    {
+        options.IncludeScopes = true;
+    });
+    logging.SetMinimumLevel(LogLevel.Information);
+});
 
-IChatClient openAIChatClient = new OpenAIClient(apiKey)
-                            .GetChatClient("gpt-5-mini")
-                            .AsIChatClient();
+services.AddSingleton<IChatClient>(serviceProvider =>
+{
+    IChatClient openAIChatClient = new OpenAIClient(apiKey)
+                                    .GetChatClient("gpt-5-mini")
+                                    .AsIChatClient();
 
+    ILogger<ResilientChatClient> logger = serviceProvider.GetRequiredService<ILogger<ResilientChatClient>>();
 
-IChatClient chatClient = new ChatClientBuilder(openAIChatClient)
-                            .Use(innerClient => new ResilientChatClient(innerClient))
-                            .Build();
+    //return new ChatClientBuilder(openAIChatClient)
+    //    .Use(innerClient => new ResilientChatClient(innerClient, logger))
+    //    .Build();
 
-var builder = new ChatClientBuilder(chatClient);
+    ////// Temporary experiment: Polly wraps the fake.
+    //IChatClient fakeClient = new FakeClientChat(openAIChatClient);
 
-services.AddSingleton<IChatClient>(chatClient);
+    //return new ResilientChatClient(fakeClient, logger);
+
+    return new ResilientChatClient(openAIChatClient, logger);
+});
 
 services.AddTransient<RecommendationService>();
 
@@ -57,11 +74,6 @@ timeoutSource.CancelAfter(TimeSpan.FromSeconds(30));
 
 using CancellationTokenSource linkedSource = CancellationTokenSource.CreateLinkedTokenSource(userCancellationSource.Token, timeoutSource.Token);
 
-//_ = Task.Run(async () =>
-//{
-//    await Task.Delay(TimeSpan.FromSeconds(1));
-//    userCancellationSource.Cancel();
-//});
 
 try
 {

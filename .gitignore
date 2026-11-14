@@ -427,3 +427,19 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+
+# DotNET-AI-Learning project-specific exclusions
+
+# Local archives
+*.zip
+
+# Local development secrets/configuration
+**/appsettings.Development.json
+**/secrets.json
+
+# Local environment files
+.env.*
+
+# Temporary documentation backups
+README.backup.md
