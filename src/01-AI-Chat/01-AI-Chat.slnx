@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../AIChat.Tests/AIChat.Tests.csproj" Id="249cf16e-78fc-4afe-968c-bbdacf60b1c8" />
+  <Project Path="../AIWorkbench/AIWorkbench.csproj" Id="01e0034f-51a2-4882-ae6d-e0720824a3fe" />
   <Project Path="01-AI-Chat.csproj" />
 </Solution>

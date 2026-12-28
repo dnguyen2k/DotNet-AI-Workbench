@@ -1,4 +1,5 @@
-﻿using _01_AI_Chat.Interfaces;
+﻿using _01_AI_Chat.Infrastructure.AI;
+using _01_AI_Chat.Interfaces;
 using _01_AI_Chat.Services;
 using _01_AI_Chat.Services.Exceptions;
 using AIChat.Tests.Fakes;
@@ -261,5 +262,127 @@ public class AIConversationServiceTests
         Assert.Single(history);
         Assert.Equal(ChatRole.System, history[0].Role);
         Assert.Equal("System instruction", history[0].Text);
+    }
+
+    [Fact]
+    public async Task SendMessageStreamingAsync_ReturnsExpectedFragments()
+    {
+        // Arrange
+        var tokenCounts = new Dictionary<string, int>
+        {
+            { "Say hello", 2 }
+        };
+
+        ITokenCounter tokenCounter = new ConfigurableFakeTokenCounter(tokenCounts);
+
+        var conversationManager = new ConversationManager();
+
+        var contextManager = new ConversationContextManager(tokenCounter);
+
+        var streamingClient = new StreamingFakeChatClient(new UnusedChatClient());
+
+        var service = new AIConversationService(streamingClient,
+                                                conversationManager,
+                                                contextManager,
+                                                tokenCounter);
+
+        // Act
+        var fragments = new List<string>();
+
+        await foreach (var fragment in
+            service.SendMessageStreamingAsync("Say hello"))
+        {
+            fragments.Add(fragment);
+        }
+
+        // Assert
+        Assert.Equal("Hello World!", string.Concat(fragments));
+        Assert.Equal(
+            new[] { "Hello", " ", "World!" },
+            fragments);
+
+
+        var history = conversationManager.GetMessages();
+        Assert.Equal(2, history.Count);
+        Assert.Equal("Say hello", history[0].Text);
+        Assert.Equal("Hello World!", history[1].Text);
+
+        Assert.Equal(ChatRole.User, history[0].Role);
+        Assert.Equal(ChatRole.Assistant, history[1].Role);
+    }
+
+    [Fact]
+    public async Task SendMessageStreamingAsync_WhenStreamFails_DoesNotCommitExchange()
+    {
+        // Arrange
+        // Arrange
+        var tokenCounts = new Dictionary<string, int>
+        {
+            { "Say hello", 2 }
+        };
+
+        ITokenCounter tokenCounter = new ConfigurableFakeTokenCounter(tokenCounts);
+
+        var conversationManager = new ConversationManager();
+
+        var contextManager = new ConversationContextManager(tokenCounter);
+
+        var failingStreamClient = new FailingStreamingChatClient(new UnusedChatClient());
+
+        var service = new AIConversationService(failingStreamClient,
+                                                conversationManager,
+                                                contextManager,
+                                                tokenCounter);
+
+
+        // Act & Assert
+        await Assert.ThrowsAsync<FakeServiceUnavailableException>(
+            async () =>
+            {
+                await foreach (var fragment in service.SendMessageStreamingAsync("Say hello"))
+                {
+                    // Consume the stream to trigger the exception.
+                }
+            });
+
+        Assert.Empty(conversationManager.GetMessages());
+    }
+
+    [Fact]
+    public async Task SendMessageAsync_RequiredMessagesExceedBudget_ThrowsException()
+    {
+        // Arrange
+        var tokenCounter = new TokenCounter();
+        var contextManager = new ConversationContextManager(tokenCounter);
+        var conversationManager = new ConversationManager();
+
+        string systemPrompt = new string('A', 4000);
+
+        conversationManager.AddMessage(
+            new ChatMessage(ChatRole.System, systemPrompt));
+
+        // Create a fake AI client. No real API calls.
+        var response = new ChatResponse(
+            new ChatMessage(ChatRole.Assistant, "Test response"));
+
+        var capturingClient = new CapturingChatClient(new UnusedChatClient(),response);
+
+        var service = new AIConversationService(capturingClient,
+                                                conversationManager,
+                                                contextManager,
+                                                tokenCounter);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<TokenBudgetExceededException>(() => service.SendMessageAsync("Hello"));
+
+        // Verify that the AI client was never called.
+        Assert.Equal(0, capturingClient.CallCount);
+
+        // Verify that the original history remains unchanged.
+        var history = conversationManager.GetMessages();
+
+        Assert.Single(history);
+        Assert.Equal(ChatRole.System, history[0].Role);
+        Assert.Equal(systemPrompt, history[0].Text);
     }
 }

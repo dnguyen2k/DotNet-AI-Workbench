@@ -86,14 +86,6 @@ namespace _01_AI_Chat.Services
                 // If a message doesn't fit, stop selecting older history.
                 if (messageTokens > maxTokens - totalTokens)
                 {
-                    //// The newest non-system message must not be
-                    //// silently dropped.
-                    //if (selectedMessages.Count == 0)
-                    //{
-                    //    throw new TokenBudgetExceededException(
-                    //        "The latest conversation message exceeds the available token budget.");
-                    //}
-
                     // Optional history cannot fit.
                     // Stop selecting older messages.
                     break;

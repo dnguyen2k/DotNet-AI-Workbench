@@ -16,16 +16,6 @@ IConfigurationRoot configuration = new ConfigurationBuilder()
 string? apiKey = configuration["OpenAI:ApiKey"]
     ?? throw new InvalidOperationException("OpenAI API key is not configured.");
 
-
-//IChatClient chatClient = new ChatClientBuilder(openAIChatClient)
-//                            .Use(innerClient => new ResilientChatClient(innerClient))
-//                            .Build();
-
-//var builder = new ChatClientBuilder(chatClient);
-
-//services.AddSingleton<IChatClient>(chatClient);
-
-
 ServiceCollection services = new();
 
 services.AddLogging(logging =>
@@ -44,15 +34,6 @@ services.AddSingleton<IChatClient>(serviceProvider =>
                                     .AsIChatClient();
 
     ILogger<ResilientChatClient> logger = serviceProvider.GetRequiredService<ILogger<ResilientChatClient>>();
-
-    //return new ChatClientBuilder(openAIChatClient)
-    //    .Use(innerClient => new ResilientChatClient(innerClient, logger))
-    //    .Build();
-
-    ////// Temporary experiment: Polly wraps the fake.
-    //IChatClient fakeClient = new FakeClientChat(openAIChatClient);
-
-    //return new ResilientChatClient(fakeClient, logger);
 
     return new ResilientChatClient(openAIChatClient, logger);
 });

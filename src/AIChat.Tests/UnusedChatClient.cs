@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.AI;
 
-namespace AIChat.Tests
+namespace _01_AI_Chat.Infrastructure.AI
 {
 
     internal sealed class UnusedChatClient : IChatClient

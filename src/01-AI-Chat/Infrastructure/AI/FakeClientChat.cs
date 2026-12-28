@@ -22,8 +22,6 @@ namespace _01_AI_Chat.Infrastructure.AI
 
             Console.WriteLine($"FakeChatClient attempt: {_attemptCount}");
 
-
-
             if (_attemptCount <= 2)
             {
                 throw new FakeServiceUnavailableException();

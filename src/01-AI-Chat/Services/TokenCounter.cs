@@ -9,8 +9,13 @@ namespace _01_AI_Chat.Services
     {
         public int CountTokens(string text)
         {
-            // Token-counting implementation
-            throw new NotImplementedException();
+            ArgumentNullException.ThrowIfNull(text);
+
+            if (text.Length == 0)
+                return 0;
+
+            // Approximate token count: 1 token per 4 characters.
+            return (int)Math.Ceiling(text.Length / 4.0);
         }
     }
 }

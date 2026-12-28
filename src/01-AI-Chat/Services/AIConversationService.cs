@@ -3,6 +3,7 @@ using _01_AI_Chat.Services.Exceptions;
 using Microsoft.Extensions.AI;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace _01_AI_Chat.Services
@@ -25,20 +26,61 @@ namespace _01_AI_Chat.Services
 
         public async Task<string> SendMessageAsync(string userMessage, CancellationToken cancellationToken = default)
         {
+            var messages = PrepareMessages(userMessage);
+
+            // Send the request. Polly handles transient retries
+            // through our existing ResilientChatClient.
+            var response = await _chatClient.GetResponseAsync(messages, cancellationToken: cancellationToken);
+
+            // Save the exchange only after the API succeeds.
+            _conversationManager.AddExchange(new ChatMessage(ChatRole.User, userMessage), response.Messages);
+
+            return response.Text;
+        }
+
+        public async IAsyncEnumerable<string> SendMessageStreamingAsync(string userMessage, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            var messages = PrepareMessages(userMessage);
+
+            var updates = new List<ChatResponseUpdate>();
+
+            // Stream the response and collect updates for reconstruction.
+            // Streaming retry behavior must be handled separately.
+            await foreach (var update in _chatClient.GetStreamingResponseAsync(messages, cancellationToken: cancellationToken))
+            {
+                updates.Add(update);
+
+                if(!string.IsNullOrEmpty(update.Text))
+                {
+                    yield return update.Text;
+                }
+            }
+
+            ChatResponse completeResponse = updates.ToChatResponse();
+
+            // Save the exchange only after the stream completes successfully
+            _conversationManager.AddExchange(new ChatMessage(ChatRole.User, userMessage), completeResponse.Messages);
+
+        }
+
+
+        private List<ChatMessage> PrepareMessages(string userMessage)
+        {
+            // Move the existing preparation logic here.
             ArgumentException.ThrowIfNullOrWhiteSpace(userMessage);
 
             const int maxInputTokens = 1000; // Example token limit for the model.
 
             int questionTokens = _tokenCounter.CountTokens(userMessage);
 
-            if(questionTokens < 0)
+            if (questionTokens < 0)
             {
                 throw new ArgumentException(
                     "Token counter returned a negative token count.",
                     nameof(userMessage));
             }
 
-            if(questionTokens > maxInputTokens)
+            if (questionTokens > maxInputTokens)
             {
                 throw new ArgumentException(
                     $"User message exceeds the maximum token limit of {maxInputTokens}.",
@@ -75,20 +117,8 @@ namespace _01_AI_Chat.Services
             // Always include the current user message.
             messages.Add(new ChatMessage(ChatRole.User, userMessage));
 
-            //// Create a temporary copy of conversation history.
-            //var messages = _conversationManager.GetMessages().ToList();
-
-            //// Add the new user message to the temporary list.
-            //messages.Add(new ChatMessage(ChatRole.User, userMessage));
-
-            // Send the request. Polly handles transient retries
-            // through our existing ResilientChatClient.
-            var response = await _chatClient.GetResponseAsync(messages, cancellationToken: cancellationToken);
-
-            // Save the exchange only after the API succeeds.
-            _conversationManager.AddExchange(new ChatMessage(ChatRole.User, userMessage), response.Messages);
-
-            return response.Text;
+            // Return the prepared messages.
+            return messages;
         }
     }
 }

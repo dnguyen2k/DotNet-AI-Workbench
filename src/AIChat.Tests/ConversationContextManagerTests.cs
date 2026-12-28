@@ -308,8 +308,7 @@ namespace AIChat.Tests
             // Arrange
             ITokenCounter tokenCounter = new FakeTokenCounter();
 
-            var contextManager =
-                new ConversationContextManager(tokenCounter);
+            var contextManager = new ConversationContextManager(tokenCounter);
 
             var history = new List<ChatMessage>
             {
@@ -329,6 +328,51 @@ namespace AIChat.Tests
 
             // Verify original history remains unchanged.
             Assert.Equal(2, history.Count);
+        }
+
+        [Fact]
+        public void SelectMessagesWithinTokenBudget_ExceedsBudget_ExcludesOlderMessages()
+        {
+            // Arrange
+            var tokenCounter = new TokenCounter();
+            var contextManager = new ConversationContextManager(tokenCounter);
+            var history = new List<ChatMessage>
+            {
+                new(ChatRole.System, "System"),
+                new(ChatRole.User, "Hello"),
+                new(ChatRole.Assistant, "Hi"),
+                new(ChatRole.User, "ABCDEFGH")
+            };
+
+            int maxTokens = 5; // Set a token budget that will exclude some messages
+
+            // Act
+            var selectedMessages = contextManager.SelectMessagesWithinTokenBudget(history, maxTokens);
+            // Assert
+            Assert.Equal(3, selectedMessages.Count);
+            Assert.Equal("System", selectedMessages[0].Text);
+            Assert.Equal("Hi", selectedMessages[1].Text);
+            Assert.Equal("ABCDEFGH", selectedMessages[2].Text);
+        }
+
+        [Fact]
+        public void SelectMessagesWithinTokenBudget_SystemMessageExceedsBudget_ThrowsException()
+        {
+            // Arrange
+            var tokenCounter = new TokenCounter();
+            var contextManager = new ConversationContextManager(tokenCounter);
+
+            var history = new List<ChatMessage>
+            {
+                new(ChatRole.System, "123456789012"),
+                new(ChatRole.User, "Hello")
+            };
+
+            int maxTokens = 2;
+
+            // Act & Assert
+            // Your code goes here.
+            Assert.Throws<TokenBudgetExceededException>(() => contextManager.SelectMessagesWithinTokenBudget(history, maxTokens));
         }
     }
 }
