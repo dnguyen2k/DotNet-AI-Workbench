@@ -358,8 +358,7 @@ public class AIConversationServiceTests
 
         string systemPrompt = new string('A', 4000);
 
-        conversationManager.AddMessage(
-            new ChatMessage(ChatRole.System, systemPrompt));
+        conversationManager.AddMessage(new ChatMessage(ChatRole.System, systemPrompt));
 
         // Create a fake AI client. No real API calls.
         var response = new ChatResponse(

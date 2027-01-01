@@ -48,5 +48,25 @@ namespace _01_AI_Chat.Services
         {
             _messages.Clear();
         }
+
+        public string? GetSystemPrompt()
+        {
+            return _messages.FirstOrDefault(m => m.Role == ChatRole.System)?.Text;
+        }
+
+        public void SetSystemPrompt(string? prompt)
+        {
+            _messages.RemoveAll(m => m.Role == ChatRole.System);
+
+            if (!string.IsNullOrWhiteSpace(prompt))
+            {
+                _messages.Insert(0, new ChatMessage(ChatRole.System, prompt.Trim()));
+            }
+        }
+
+        public void ClearConversationMessages()
+        {
+            _messages.RemoveAll(m => m.Role != ChatRole.System);
+        }
     }
 }

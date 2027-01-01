@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\01-AI-Chat\01-AI-Chat.csproj" />
+    <ProjectReference Include="..\AIWorkbench\AIWorkbench.csproj" />
   </ItemGroup>
 
   <ItemGroup>
